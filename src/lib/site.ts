@@ -1,7 +1,6 @@
 /**
- * Shared, non-secret site configuration. User-facing strings are DRAFT copy
- * derived from DESIGN_BRIEF §1 (padel IN/OUT line-calling) — accurate to the
- * product, but final marketing voice is the human's to set.
+ * Shared, non-secret site configuration derived from DESIGN_BRIEF §1 (padel
+ * IN/OUT line-calling).
  *
  * LineGuard is a physical product you buy (camera hardware for a court), not a
  * subscription — so CTAs are about getting the product, routed to a contact /
