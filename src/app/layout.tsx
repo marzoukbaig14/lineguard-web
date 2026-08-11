@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { ACTIVE_THEME } from "@/lib/theme";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { InstrumentFrame } from "@/components/layout/InstrumentFrame";
 import { Nav } from "@/components/layout/Nav";
@@ -30,10 +31,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  // DRAFT — final title/description owned by the LineGuard team.
   title: "LineGuard — automatic IN/OUT line-calling for padel",
   description:
-    "LineGuard settles the “was it in?” argument on any padel court. Two corner cameras call the ball IN or OUT in real time — no overhead rig, no six-figure install.",
+    "LineGuard settles the “was it in?” argument on any padel court. Two cameras and one small box call the bounce IN or OUT in under a second — impartial, entirely on-court, priced for club courts.",
 };
 
 export default function RootLayout({
@@ -42,6 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme={ACTIVE_THEME}
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <body className="min-h-dvh bg-bg text-fg antialiased">

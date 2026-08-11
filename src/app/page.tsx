@@ -10,7 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 /**
  * LineGuard marketing page. Section order tells the story: the call → the
  * argument it settles → how it works → why the corner angle wins → features →
- * see it → proof → ask. Copy is DRAFT (accurate to §1); media is PLACEHOLDER.
+ * see it → proof → ask. Media is still PLACEHOLDER pending real footage.
  */
 export default function Home() {
   return (
