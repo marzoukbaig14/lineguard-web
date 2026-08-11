@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NAV_LINKS, WORDMARK } from "@/lib/site";
 
-/** Footer — links, legal, contact. All copy is PLACEHOLDER. */
+/** Footer — links, legal, contact. */
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -31,7 +31,7 @@ export function Footer() {
       </div>
 
       <div className="page-shell flex flex-col gap-2 border-t border-hairline py-6 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-fg-faint sm:flex-row sm:items-center sm:justify-between">
-        <span>© {year} LineGuard — PLACEHOLDER</span>
+        <span>© {year} LineGuard</span>
         <span>Built for preview · not final content</span>
       </div>
     </footer>
