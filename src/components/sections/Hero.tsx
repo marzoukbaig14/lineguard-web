@@ -76,7 +76,7 @@ export function Hero() {
         scrollTrigger: {
           trigger: stage.current,
           start: "top top",
-          end: "+=210%",
+          end: "+=252%",
           scrub: 0.6,
           pin: stage.current,
           anticipatePin: 1,
