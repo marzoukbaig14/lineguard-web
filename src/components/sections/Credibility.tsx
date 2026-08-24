@@ -2,11 +2,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SectionFlow } from "@/components/motion/SectionFlow";
 import { AnimatedTitle } from "@/components/motion/AnimatedTitle";
 
-/**
- * Positioning band — the anchor line, stated plainly. (Pre-launch there are
- * no usage stats worth showing; a confident claim reads stronger than empty
- * placeholder numbers. Swap in real traction stats when they exist.)
- */
+/** Positioning band. No traction stats pre-launch — a plain claim beats placeholder numbers. */
 export function Credibility() {
   return (
     <section className="border-t border-hairline py-[var(--section-y)]">

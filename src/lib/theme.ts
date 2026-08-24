@@ -1,12 +1,9 @@
 export type Theme = "night" | "clubhouse";
 
 /**
- * Active visual theme, applied as `data-theme` on <html>.
- *
- * Defaults to "night" (the Night Court look — dark, sporty). Override with the
- * `NEXT_PUBLIC_THEME` env var. The `theme/cream-apple` branch ships with this
- * set to "clubhouse" so its Vercel preview renders the cream + Apple variant,
- * while `dev`/`main` stay on Night Court. Both themes share one structure.
+ * Active theme, applied as `data-theme` on <html>. Defaults to "night";
+ * override with `NEXT_PUBLIC_THEME`. The `theme/cream-apple` branch sets
+ * "clubhouse" so its preview renders the cream variant.
  */
 export const ACTIVE_THEME: Theme =
   (process.env.NEXT_PUBLIC_THEME as Theme) || "night";

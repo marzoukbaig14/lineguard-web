@@ -14,29 +14,20 @@ import { PRIMARY_CTA } from "@/lib/site";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * The hero, as a pinned scroll narrative told with a vector court scene
- * (no stock media — the idea is simple, so the drawing is the story):
+ * Pinned scroll narrative in vector: top-down rally dies in the back corner →
+ * the court tilts to ground level → a corner camera's sight-line lands the
+ * verdict.
  *
- *   1. A padel court, drawn top-down — the diagram view every overhead
- *      system sees. A rally's trajectory draws in and the ball dies in the
- *      back corner: the sport's one recognized dispute.
- *   2. As you scroll, the whole court tilts from bird's-eye down to ground
- *      level — the camera descends to LineGuard's low, side-on angle.
- *   3. A corner camera's sight-line draws to the bounce, and the verdict
- *      lands: IN · 3 cm. Argument over.
+ * Default DOM is the final frame, so nothing is gated behind motion; useGSAP
+ * resets to the opening top-down frame before paint when motion is allowed.
  *
- * The default (no-JS / reduced-motion) DOM is the *final* frame — tilted
- * court, sight-line drawn, verdict + CTA visible — so nothing is gated
- * behind motion. When motion is allowed, useGSAP resets to the opening
- * top-down frame before paint and scrubs the timeline.
- *
- * Court geometry (viewBox units, 40u = 1m): 20m × 10m court → 800 × 400,
- * net mid-court, service lines 6.95m from the net, back glass on the right.
+ * Court geometry (viewBox units, 40u = 1m): 20m × 10m → 800 × 400, net
+ * mid-court, service lines 6.95m from the net, back glass on the right.
  */
 
-// Where the ball dies: floor-first, tight to the back-right corner.
+// Where the ball dies: floor-first, back-right corner.
 const BOUNCE = { x: 862, y: 396 };
-// The corner camera, watching low along the back glass.
+// The corner camera, low along the back glass.
 const CAM = { x: 906, y: 76 };
 
 export function Hero() {
@@ -58,7 +49,7 @@ export function Hero() {
     () => {
       if (reduced || !stage.current || !traj.current) return;
 
-      // --- Opening frame: top-down diagram, story not yet told -------------
+      // Opening frame: top-down diagram, story not yet told.
       const start = traj.current.getPointAtLength(0);
       gsap.set(scene.current, { rotationX: 0, scale: 1, y: 0 });
       gsap.set(ball.current, { x: start.x, y: start.y });
@@ -83,7 +74,7 @@ export function Hero() {
         },
       });
 
-      // Beat 1 — the rally, seen from above: trajectory draws, ball follows.
+      // Beat 1 — rally from above: trajectory draws, ball follows.
       const total = traj.current.getTotalLength();
       const prog = { l: 0 };
       tl.to(traj.current, { strokeDashoffset: 0, duration: 0.55 }, 0.05).to(
@@ -99,7 +90,7 @@ export function Hero() {
         0.05,
       );
 
-      // The bounce — ripple + a mark where the ball died in the corner.
+      // The bounce — ripple + the mark it leaves.
       tl.fromTo(
         ripple.current,
         { attr: { r: 4 }, autoAlpha: 0.9 },
@@ -107,7 +98,7 @@ export function Hero() {
         0.6,
       ).to(mark.current, { autoAlpha: 1, duration: 0.2 }, 0.62);
 
-      // Beat 2 — the camera descends: bird's-eye tilts to ground level.
+      // Beat 2 — bird's-eye tilts down to ground level.
       tl.to(cap1.current, { autoAlpha: 0, y: -16, duration: 0.35 }, 0.75)
         .to(
           scene.current,
@@ -116,12 +107,12 @@ export function Hero() {
         )
         .to(cap2.current, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.2);
 
-      // Beat 3 — the corner sees it: camera + sight-line, then the verdict.
+      // Beat 3 — camera + sight-line, then the verdict.
       tl.to(cam.current, { autoAlpha: 1, duration: 0.25 }, 1.55)
         .to(sight.current, { strokeDashoffset: 0, duration: 0.4 }, 1.65)
         .to(verdict.current, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.15)
         .to(outro.current, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.3)
-        .to({}, { duration: 0.4 }); // hold the settled frame before unpinning
+        .to({}, { duration: 0.4 }); // hold before unpinning
     },
     { scope: stage, dependencies: [reduced] },
   );
@@ -129,7 +120,7 @@ export function Hero() {
   return (
     <section id="top" aria-label="LineGuard — automatic line-calling for padel">
       <div ref={stage} className="relative h-dvh w-full overflow-hidden bg-bg">
-        {/* Floodlit backdrop + measurement grid (same language as the HUD) */}
+        {/* Floodlit backdrop + measurement grid */}
         <div
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(110%_90%_at_50%_-10%,rgba(198,242,78,0.08),transparent_55%)]"
@@ -139,8 +130,7 @@ export function Hero() {
           className="absolute inset-0 bg-grid [mask-image:radial-gradient(75%_70%_at_50%_38%,black,transparent)]"
         />
 
-        {/* The court scene — a vector diagram the scroll tilts from top-down
-            to ground level. Default inline transform = final tilted frame. */}
+        {/* Court scene. Default inline transform = the final tilted frame. */}
         <div
           aria-hidden
           className="absolute inset-x-0 bottom-[24%] top-[6%] [perspective:1300px]"
@@ -184,7 +174,7 @@ export function Hero() {
                 <line x1="222" y1="280" x2="778" y2="280" />
               </g>
 
-              {/* The rally — drawn in as the story starts (default: drawn) */}
+              {/* The rally (default: drawn) */}
               <path
                 ref={traj}
                 d="M 180 150 Q 540 96 862 396"
@@ -197,7 +187,7 @@ export function Hero() {
                 strokeDashoffset="0"
               />
 
-              {/* The bounce: ripple (transient) + the mark it leaves */}
+              {/* The bounce: ripple + mark */}
               <circle
                 ref={ripple}
                 cx={BOUNCE.x}
@@ -213,13 +203,13 @@ export function Hero() {
                 <line x1={BOUNCE.x} y1={BOUNCE.y - 8} x2={BOUNCE.x} y2={BOUNCE.y + 8} />
               </g>
 
-              {/* The ball (default: resting where it bounced) */}
+              {/* The ball (default: at rest) */}
               <g ref={ball} transform={`translate(${BOUNCE.x}, ${BOUNCE.y})`}>
                 <circle r="11" fill="var(--accent)" opacity="0.25" />
                 <circle r="5.5" fill="var(--accent)" />
               </g>
 
-              {/* The corner camera + its low sight-line along the back glass */}
+              {/* Corner camera + sight-line */}
               <g ref={cam}>
                 <rect
                   x={CAM.x - 7}
@@ -264,7 +254,7 @@ export function Hero() {
             Every close call, settled.
           </AnimatedTitle>
 
-          {/* Two captions share the slot; they cross-fade as the view tilts. */}
+          {/* Two captions share the slot; they cross-fade. */}
           <div className="relative mt-6 h-24 max-w-xl sm:h-16">
             <p
               ref={cap1}

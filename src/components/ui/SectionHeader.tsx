@@ -2,11 +2,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AnimatedTitle } from "@/components/motion/AnimatedTitle";
 import { clsx } from "@/lib/clsx";
 
-/**
- * Shared section heading block: mono eyebrow + animated display title +
- * optional lede. The title assembles word-by-word on scroll (AnimatedTitle);
- * eyebrow and lede keep the data-reveal hook for ScrollReveal wrappers.
- */
+/** Eyebrow + animated title + optional lede. Eyebrow and lede carry the data-reveal hook. */
 export function SectionHeader({
   eyebrow,
   title,

@@ -7,11 +7,7 @@ import { Showcase } from "@/components/sections/Showcase";
 import { Credibility } from "@/components/sections/Credibility";
 import { Contact } from "@/components/sections/Contact";
 
-/**
- * LineGuard marketing page. Section order tells the story: the call → the
- * argument it settles → how it works → why the corner angle wins → features →
- * see it → proof → ask. Media is still PLACEHOLDER pending real footage.
- */
+/** Section order is the story: call → argument → how → corner → features → see it → proof → ask. */
 export default function Home() {
   return (
     <>

@@ -7,7 +7,7 @@ import { InstrumentFrame } from "@/components/layout/InstrumentFrame";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 
-// Display: precise, engineered, a little idiosyncratic — used big and sparingly.
+// Display: used big and sparingly.
 const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
@@ -15,14 +15,14 @@ const display = Space_Grotesk({
   display: "swap",
 });
 
-// Body: neutral and disciplined; lets the display face and mono labels carry personality.
+// Body: neutral, carries the reading.
 const sans = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
 
-// Utility: eyebrows, coordinates, tolerances, timestamps — the vision-system readout.
+// Mono: eyebrows and readouts.
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",

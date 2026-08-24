@@ -4,8 +4,7 @@ import { SectionFlow } from "@/components/motion/SectionFlow";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
-// Capabilities per DESIGN_BRIEF §1 working facts. Copy respects the fact
-// embargo (no placement/time/price figures, no specific signal device).
+// Capabilities per DESIGN_BRIEF §1. Copy respects the fact embargo.
 const features = [
   {
     title: "Instant, impartial",
@@ -59,7 +58,7 @@ export function Features() {
             >
               <TiltCard className="h-full">
                 <article className="group relative h-full overflow-hidden rounded-xl border border-hairline bg-bg-elev p-7 transition-colors hover:border-hairline-strong">
-                  {/* accent edge that lights on hover */}
+                  {/* accent edge, lights on hover */}
                   <span
                     aria-hidden
                     className="absolute inset-x-0 top-0 h-px scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"

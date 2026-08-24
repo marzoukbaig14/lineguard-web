@@ -2,12 +2,11 @@
 
 /* ============================================================================
    LineGuard — design tokens · "Night Court"
-   A floodlit-court blue-black canvas with a single padel-ball-green accent.
-   The palette, type scale, and spacing rhythm all live here as CSS variables
-   and are surfaced to Tailwind via the @theme block below.
+   Floodlit blue-black canvas, one padel-ball-green accent. Palette, type scale,
+   and spacing rhythm live here and are surfaced to Tailwind via @theme below.
    ============================================================================ */
 :root {
-  /* Surfaces & ink — deep court-blue at night under the lights */
+  /* Surfaces & ink */
   --bg: #0a141e;
   --bg-elev: #13212e;
   --bg-elev-2: #1b2e3e;
@@ -15,18 +14,18 @@
   --fg-muted: #7e8b98;
   --fg-faint: #566370;
 
-  /* The one accent: padel-ball green — reserved for the verdict + primary CTA */
+  /* The one accent — verdict + primary CTA only */
   --accent: #c6f24e;
-  --accent-ink: #0a141e; /* text that sits on the accent */
+  --accent-ink: #0a141e; /* text on the accent */
 
-  /* The verdict's other half: reserved strictly for the OUT state */
+  /* The OUT state only */
   --out: #ff6a4d;
 
   /* Hairlines & court-line chrome */
   --hairline: rgba(234, 241, 246, 0.08);
   --hairline-strong: rgba(234, 241, 246, 0.16);
 
-  /* Type families (themeable — a theme may reassign these) */
+  /* Type families (themeable) */
   --display-family: var(--font-space-grotesk), system-ui, sans-serif;
   --body-family: var(--font-inter), system-ui, sans-serif;
   --mono-family: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -50,10 +49,8 @@
 }
 
 /* ============================================================================
-   Theme: "Clubhouse" — warm cream + slate, Apple-clean typography.
-   Same structure as Night Court; only the tokens change. Selected by setting
-   data-theme="clubhouse" on <html>. Deep, contrast-safe green keeps the IN
-   verdict legible on a light canvas.
+   Theme: "Clubhouse" — cream + slate, Apple-clean type. Same structure as Night
+   Court; only tokens change. Selected via data-theme="clubhouse" on <html>.
    ============================================================================ */
 :root[data-theme="clubhouse"] {
   --bg: #f4f0e7;
@@ -63,21 +60,20 @@
   --fg-muted: #59636d;
   --fg-faint: #6f7882;
 
-  --accent: #2f7d31; /* deep court green — legible as text on cream */
-  --accent-ink: #ffffff; /* text that sits on the accent */
+  --accent: #2f7d31; /* deep green — legible as text on cream */
+  --accent-ink: #ffffff; /* text on the accent */
   --out: #c23b22;
 
   --hairline: rgba(23, 36, 46, 0.12);
   --hairline-strong: rgba(23, 36, 46, 0.22);
 
-  /* Apple-clean type: Inter carries display too, no idiosyncratic grotesk */
+  /* Apple-clean type: Inter carries display too */
   --display-family: var(--font-inter), system-ui, sans-serif;
 }
 
 /* ---- Tailwind theme bindings ------------------------------------------------
-   Expose the tokens above as Tailwind utilities (bg-bg, text-fg-muted,
-   text-accent, font-display, text-step-4, …). Tailwind v4 is CSS-first, so this
-   replaces a tailwind.config.js theme block.
+   Tokens as Tailwind utilities (bg-bg, text-accent, text-step-4, …). Tailwind v4
+   is CSS-first, so this replaces a tailwind.config.js theme block.
    -------------------------------------------------------------------------- */
 @theme {
   --color-bg: var(--bg);
@@ -104,7 +100,7 @@
   --text-step-4: var(--step-4);
   --text-step-5: var(--step-5);
 
-  /* A slow vision sweep over media — the system reading the court. */
+  /* Slow vision sweep over media. */
   --animate-scan: scan 7s var(--ease-out) infinite;
 }
 
@@ -144,7 +140,7 @@
 }
 
 @layer components {
-  /* Centered content column with the standard gutter. */
+  /* Centered column, standard gutter. */
   .page-shell {
     width: 100%;
     max-width: var(--maxw);
@@ -154,7 +150,7 @@
 }
 
 @layer utilities {
-  /* Faint measurement grid — reads as a vision-system overlay, not decoration. */
+  /* Faint measurement grid — a vision-system overlay. */
   .bg-grid {
     background-image:
       linear-gradient(to right, var(--hairline) 1px, transparent 1px),
@@ -163,7 +159,7 @@
   }
 }
 
-/* The scan-line sweep. Gated to motion-safe wherever it is applied. */
+/* Scan-line sweep. Applied motion-safe only. */
 @keyframes scan {
   0% {
     transform: translateY(-5%);
@@ -181,8 +177,7 @@
   }
 }
 
-/* Global reduced-motion floor. JS animations are also guarded individually;
-   this neutralizes any CSS-driven motion that slips through. */
+/* Reduced-motion floor for any CSS motion that slips past the JS guards. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

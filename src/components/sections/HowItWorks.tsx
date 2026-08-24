@@ -10,9 +10,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// A real, ordered pipeline — the numbered markers encode true sequence.
-// Copy respects the fact embargo: camera count only (no placement claim),
-// "quick court-side install" (no minutes figure), no price.
+// Ordered pipeline — the numbers encode true sequence. Copy respects the fact embargo.
 const steps = [
   {
     n: "01",
@@ -32,11 +30,9 @@ const steps = [
 ];
 
 /**
- * How it works, as a pinned scroll sequence (Zentry-style): on desktop the
- * section pins and scrolling scrubs through the three steps — each step
- * lights up in turn while a giant ghost step-number crossfades over the
- * visual. On mobile and under reduced motion there is no pin; the DOM's
- * default state is all steps visible, so nothing is gated behind motion.
+ * Pinned scroll sequence: scrolling lights each step in turn while a giant ghost
+ * number crossfades over the visual. No pin on mobile or under reduced motion —
+ * the default DOM shows every step.
  */
 export function HowItWorks() {
   const scope = useRef<HTMLElement>(null);
@@ -78,7 +74,7 @@ export function HowItWorks() {
               .to(numEls[i - 1], { autoAlpha: 0, duration: 0.35 }, i)
               .to(numEls[i], { autoAlpha: 1, duration: 0.35 }, i + 0.05);
           }
-          // Hold a beat on the final step before unpinning.
+          // Hold on the final step before unpinning.
           tl.to({}, { duration: 0.6 });
         },
       );
@@ -100,7 +96,7 @@ export function HowItWorks() {
       </ScrollReveal>
 
       <div className="page-shell mt-12 grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-        {/* The visual, with giant crossfading step numbers over it */}
+        {/* Visual + crossfading step numbers */}
         <div className="relative">
           <MediaPlaceholder
             scan
@@ -123,7 +119,7 @@ export function HowItWorks() {
           </div>
         </div>
 
-        {/* The steps — scroll advances which one is lit */}
+        {/* Steps — scroll advances which one is lit */}
         <ol className="flex flex-col">
           {steps.map((step) => (
             <li

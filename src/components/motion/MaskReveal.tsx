@@ -8,11 +8,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/**
- * Zentry-style polygonal mask reveal: the child starts clipped to a tilted
- * quadrilateral and straightens to a full rectangle as it enters the viewport.
- * Default DOM is unclipped (SSR / reduced motion see the content plainly).
- */
+/** Child straightens from a tilted clip-path quad to a full rectangle on enter. Unclipped by default. */
 export function MaskReveal({
   children,
   className,

@@ -4,7 +4,7 @@ import { afterEach, vi } from "vitest";
 
 afterEach(() => cleanup());
 
-// jsdom lacks these browser APIs that our motion/scroll code touches.
+// jsdom lacks these APIs that our motion/scroll code touches.
 if (!window.matchMedia) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: false,

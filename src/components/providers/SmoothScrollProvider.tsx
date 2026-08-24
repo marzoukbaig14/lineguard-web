@@ -8,19 +8,13 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Single smooth-scroll authority for the site.
- *
- * Lenis owns the scroll and is driven by GSAP's ticker so ScrollTrigger stays
- * perfectly in sync — no competing rAF loops. When the user prefers reduced
- * motion we skip Lenis entirely and fall back to native scrolling.
- */
+/** Lenis on GSAP's ticker — one rAF loop, ScrollTrigger stays in sync. Native scroll under reduced motion. */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const reduced = useReducedMotion();
 
   useEffect(() => {
     if (reduced) {
-      // Native scroll; nothing to mount or tear down.
+      // Native scroll; nothing to tear down.
       return;
     }
 

@@ -3,11 +3,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SectionFlow } from "@/components/motion/SectionFlow";
 import { ContactForm } from "./ContactForm";
 
-/**
- * CTA + contact. Players are the emotional hook, but clubs and court owners
- * are the buyer — the ask speaks to them (with a nudge for players to pass
- * it along).
- */
+/** CTA + contact. Clubs and court owners are the buyer, so the ask speaks to them. */
 export function Contact() {
   return (
     <section

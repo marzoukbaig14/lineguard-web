@@ -4,11 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-/**
- * Zentry-style 3D tilt-on-hover. The card leans toward the pointer (a few
- * degrees only — presence, not a gimmick) and settles back on leave. Inert
- * under reduced motion and on coarse (touch) pointers.
- */
+/** 3D tilt-on-hover: a few degrees toward the pointer. Inert under reduced motion and coarse pointers. */
 export function TiltCard({
   children,
   className,
