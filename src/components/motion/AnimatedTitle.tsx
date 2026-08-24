@@ -10,10 +10,8 @@ import { clsx } from "@/lib/clsx";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * Zentry-style animated title: each word starts tipped back in 3D and snaps
- * upright with a tight stagger when the heading scrolls into view. Words are
- * rendered visible by default (SSR / no-JS / reduced motion see plain text);
- * the from-state is applied by GSAP before first paint only when animating.
+ * Words snap upright from a 3D tip-back, staggered, on scroll-in. Visible by
+ * default (SSR / no-JS / reduced motion); GSAP sets the from-state before paint.
  */
 export function AnimatedTitle({
   as: Tag = "h2",

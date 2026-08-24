@@ -1,12 +1,9 @@
 import { clsx } from "@/lib/clsx";
 
 /**
- * The signature element — "the call."
- *
- * A crisp IN/OUT verdict paired with a mono margin readout (e.g. `IN · 3 cm`).
- * It carries the whole product tone at once: human (it settles the argument)
- * and precise (it's still a measurement device). IN glows the accent green;
- * OUT uses the reserved warn color. This is the one place boldness is spent.
+ * The signature element — "the call": IN/OUT plus a mono margin readout
+ * (`IN · 3 cm`). IN glows accent, OUT uses the reserved warn color. The one
+ * place boldness is spent.
  */
 export function Verdict({
   call = "IN",

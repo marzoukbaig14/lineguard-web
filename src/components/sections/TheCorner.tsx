@@ -6,9 +6,8 @@ import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { clsx } from "@/lib/clsx";
 
-// The differentiator, framed as a contrast against installed broadcast rigs.
-// Positioning anchor: NOT Hawk-Eye — pro-grade fairness without the pro-grade
-// price. Copy respects the fact embargo (no placement/time/price figures).
+// The differentiator, against installed broadcast rigs. NOT Hawk-Eye.
+// Copy respects the fact embargo.
 const contrast = [
   {
     them: "Mounted overhead, looking straight down",
@@ -32,10 +31,7 @@ const contrast = [
   },
 ];
 
-/**
- * "The corner" — the moat. Why LineGuard's angle and price put automatic
- * line-calling on ordinary club courts, not just showcase ones.
- */
+/** The moat: the corner angle and its price put line-calling on ordinary club courts. */
 export function TheCorner() {
   return (
     <section

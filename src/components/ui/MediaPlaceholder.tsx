@@ -1,11 +1,9 @@
 import { clsx } from "@/lib/clsx";
 
 /**
- * Stand-in for real product media. Until the LineGuard team supplies video and
- * imagery, this renders a designed placeholder — a lit gradient, the vision-
- * system measurement grid, and (motion-safe) the amber scan line — so previews
- * read as intentional rather than broken. A clearly-marked label states it is a
- * placeholder. Swap this element for <video>/<Image> when real assets land.
+ * Designed stand-in for real product media: lit gradient, measurement grid,
+ * motion-safe scan line, and a placeholder label. Swap for <video>/<Image> when
+ * real assets land.
  */
 export function MediaPlaceholder({
   label = "PLACEHOLDER MEDIA",
@@ -29,7 +27,7 @@ export function MediaPlaceholder({
       {/* Court-line grid, faded at the edges */}
       <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(80%_80%_at_50%_45%,black,transparent)]" />
 
-      {/* Vision sweep — the system reading the court, on media that opts in */}
+      {/* Vision sweep, on media that opts in */}
       {scan && (
         <div
           aria-hidden

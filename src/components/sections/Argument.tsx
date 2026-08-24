@@ -2,8 +2,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SectionFlow } from "@/components/motion/SectionFlow";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
-// Confirmed working facts (see DESIGN_BRIEF §1): market size, the corner as
-// the sport's one recognized dispute, and our own club-owner survey.
+// Confirmed working facts — see DESIGN_BRIEF §1.
 const stakes = [
   {
     stat: "35M+ players",
@@ -22,10 +21,7 @@ const stakes = [
   },
 ];
 
-/**
- * "The argument" — the honest wedge. Padel is a civil, self-officiated sport;
- * the story isn't chaos, it's the one call the sport can't settle itself.
- */
+/** The wedge: padel is self-officiated, and the corner is the one call it can't settle. */
 export function Argument() {
   return (
     <section id="argument" className="py-[var(--section-y)]">

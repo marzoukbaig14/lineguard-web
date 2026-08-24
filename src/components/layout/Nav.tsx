@@ -7,11 +7,7 @@ import { NAV_LINKS, PRIMARY_CTA, WORDMARK } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { clsx } from "@/lib/clsx";
 
-/**
- * Minimal nav: transparent over the hero, then solidifies into a blurred bar
- * once the user scrolls past the fold. Scroll position comes from Framer
- * Motion's `useScroll`, which reads the real document scroll that Lenis drives.
- */
+/** Transparent over the hero, blurred bar past the fold. `useScroll` reads the scroll Lenis drives. */
 export function Nav() {
   const [solid, setSolid] = useState(false);
   const { scrollY } = useScroll();

@@ -2,13 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-/**
- * Reference pattern #2 — Framer Motion entrance.
- *
- * A once-only fade-and-rise as the element enters the viewport. When the user
- * prefers reduced motion the initial state is skipped (`initial={false}`) so
- * the element mounts directly in its final position with no animation.
- */
+/** Framer Motion entrance: once-only fade-and-rise on enter. Skipped under reduced motion. */
 export function FadeIn({
   children,
   delay = 0,

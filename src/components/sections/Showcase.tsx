@@ -12,11 +12,8 @@ import { Verdict } from "@/components/ui/Verdict";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * Showcase, as Zentry's signature move: the footage starts as a small framed
- * window, pins, and expands to swallow the viewport as you scroll — landing
- * on the IN verdict, the same payoff the hero opens with. Under reduced
- * motion nothing pins or clips: the DOM's default state is the full-bleed
- * frame with the verdict visible.
+ * The footage pins and expands from a small window to full-bleed, landing on the
+ * IN verdict. Nothing pins or clips under reduced motion — full-bleed by default.
  */
 export function Showcase() {
   const stage = useRef<HTMLDivElement>(null);

@@ -2,16 +2,11 @@
 
 import { useForm, ValidationError } from "@formspree/react";
 
-/**
- * Contact form. The Formspree project ID is read from
- * `NEXT_PUBLIC_FORMSPREE_ID` (client-safe, but kept out of source). If it is
- * unset we render a clearly-marked placeholder instead of a dead form.
- */
+/** Contact form. Formspree ID from `NEXT_PUBLIC_FORMSPREE_ID`; unset renders a placeholder, not a dead form. */
 export function ContactForm() {
   const formId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
-  // env vars are inlined at build time, so this branch is constant per build —
-  // hook order below stays stable.
+  // Inlined at build time, so this branch is constant per build — hook order stays stable.
   if (!formId) {
     return <ContactPlaceholder />;
   }
@@ -41,7 +36,7 @@ function ContactFormLive({ formId }: { formId: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
-      {/* Honeypot: bots fill this hidden field; Formspree drops those submissions. */}
+      {/* Honeypot: Formspree drops submissions that fill this. */}
       <input
         type="text"
         name="_gotcha"

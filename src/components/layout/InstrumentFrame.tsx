@@ -1,10 +1,4 @@
-/**
- * Instrument frame — the site's ambient "machine-vision HUD" chrome.
- *
- * Four hairline corner ticks plus a small mono status readout, fixed over the
- * viewport and purely decorative (aria-hidden, pointer-events: none). It frames
- * the whole page like a camera overlay without competing with the content.
- */
+/** Ambient machine-vision HUD chrome: corner ticks + status readout, decorative only. */
 export function InstrumentFrame() {
   return (
     <div

@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-hairline">
+    <footer aria-label="Site footer" className="border-t border-hairline">
       <div className="page-shell grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <p className="font-mono text-sm tracking-[0.32em] text-fg">

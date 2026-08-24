@@ -8,15 +8,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/**
- * Reference pattern #1 — GSAP ScrollTrigger reveal.
- *
- * Wrap a section in <ScrollReveal> and mark the elements to animate with a
- * `data-reveal` attribute; they rise and fade in, staggered, as the section
- * scrolls into view. Under `prefers-reduced-motion` the effect is skipped
- * entirely, so the content simply renders in its natural (visible) state —
- * content is never gated behind motion.
- */
+/** GSAP reveal: `data-reveal` children rise and fade in, staggered. Skipped under reduced motion. */
 export function ScrollReveal({
   children,
   y = 40,

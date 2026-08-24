@@ -9,14 +9,9 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * Section handoff layer — makes every section boundary read as a transition
- * rather than plain scrolling. One scrubbed timeline spans the section's whole
- * time on screen: content rises in with parallax as the section enters, holds,
- * then recedes and dims as the next section takes over.
- *
- * The parent section element is used as the trigger (measuring the animated
- * element itself would feed back into its own trigger positions). Inert under
- * reduced motion — the DOM's natural state is the settled one.
+ * Scrubbed section handoff: content rises in, holds, then recedes as the next
+ * section takes over. Triggers off the parent (self-triggering would feed back
+ * into its own positions). Inert under reduced motion.
  */
 export function SectionFlow({
   children,

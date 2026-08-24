@@ -1,9 +1,6 @@
 import { clsx } from "@/lib/clsx";
 
-/**
- * A mono, tracked label that reads like a vision-system readout. The small
- * amber tick echoes the scan-line signature and doubles as a bullet.
- */
+/** Mono tracked label with an accent tick — reads like a vision-system readout. */
 export function Eyebrow({
   children,
   className,
